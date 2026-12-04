@@ -1,0 +1,130 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding: clamp(72px, 9vw, 120px) 0;
+  background: transparent;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.copyColumn {
+  width: 100%;
+  text-align: left;
+}
+
+.eyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.eyebrowRule {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background-color: rgba(169, 138, 76, 0.55);
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+.heading {
+  margin: 0 0 18px;
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(2rem, 2.9vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink-forest);
+}
+
+.description {
+  margin: 0 0 26px;
+  max-width: 460px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.12vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.78;
+  color: var(--charcoal-warm);
+}
+
+.bottomRule {
+  display: block;
+  width: 48px;
+  height: 1.5px;
+  background-color: rgba(169, 138, 76, 0.52);
+}
+
+.mediaColumn {
+  width: 100%;
+  margin: 0;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 78vw, 420px);
+  border-radius: 16px 16px 16px 56px;
+  overflow: hidden;
+  border: 1px solid rgba(169, 138, 76, 0.28);
+  box-shadow: 0 20px 48px rgba(38, 61, 50, 0.1);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.caption {
+  margin-top: 12px;
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--charcoal-muted);
+  text-align: right;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: clamp(96px, 8.5vw, 128px) 0;
+  }
+
+  .inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(36px, 4.5vw, 68px);
+  }
+
+  .copyColumn {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+
+  .mediaColumn {
+    flex: 0 0 58%;
+    max-width: 680px;
+  }
+
+  .imageFrame {
+    height: clamp(480px, 38vw, 540px);
+    border-radius: 20px 20px 20px 96px;
+  }
+}
