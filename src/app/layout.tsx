@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Lora } from "next/font/google";
 import { PastelWatercolorCanvas } from "@/components/background/PastelWatercolorCanvas";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -45,6 +46,7 @@ export default function RootLayout({
         <div style={{ position: "relative", zIndex: 1 }}>
           <SiteHeader />
           {children}
+          <SiteFooter />
         </div>
       </body>
     </html>

@@ -1,21 +1,17 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { WelcomeSection } from "@/components/welcome/WelcomeSection";
-import { FourPillarsSection } from "@/components/home/FourPillarsSection";
-import { ForestSection } from "@/components/home/ForestSection";
+import { SanctuarySection } from "@/components/home/SanctuarySection";
 import { PracticesSection } from "@/components/home/PracticesSection";
-import { FounderSection } from "@/components/founder/FounderSection";
-import { JournalSection } from "@/components/journal/JournalSection";
+import { LivingJawaiSection } from "@/components/home/LivingJawaiSection";
+import { VisitConnectSection } from "@/components/home/VisitConnectSection";
 
 export default function HomePage() {
   return (
     <main>
       <HeroSection />
-      <WelcomeSection />
-      <FourPillarsSection />
-      <ForestSection />
+      <SanctuarySection />
       <PracticesSection />
-      <FounderSection isHomepage />
-      <JournalSection />
+      <LivingJawaiSection />
+      <VisitConnectSection />
     </main>
   );
 }

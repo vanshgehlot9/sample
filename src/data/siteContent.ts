@@ -23,6 +23,57 @@ export const HERO_CONTENT = {
   primaryCta: { label: "Enter the Sanctuary", href: "/our-vision" },
 };
 
+export interface SanctuaryCardItem {
+  id: "vision" | "sangha" | "founder";
+  title: string;
+  description: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition?: string;
+  featured?: boolean;
+}
+
+export const SANCTUARY_SECTION_CONTENT = {
+  eyebrow: "THE SANCTUARY · WELCOME",
+  heading: "The Sanctuary",
+  subtitle: "Vision, Sangha & Founder",
+  welcomeTitle: "A Refuge for the Heart.",
+  description:
+    "Tara Aranya is a refuge for Buddhist nuns and lay practitioners—a living space for spiritual learning, contemplative practice, and compassionate living in the wild landscape of Jawai.",
+  cta: { label: "Explore the Sanctuary", href: "/our-vision" },
+  cards: [
+    {
+      id: "vision",
+      title: "Our Vision",
+      description: "A space for inner growth, harmony and a more compassionate world.",
+      href: "/our-vision",
+      imageSrc: "/images/jawai-panoramic.webp",
+      imageAlt: "Jawai rocky granite hills at golden hour in Rajasthan",
+      objectPosition: "center center",
+    },
+    {
+      id: "sangha",
+      title: "The Sangha",
+      description: "A community of nuns and lay practitioners living in practice.",
+      href: "/the-sangha",
+      imageSrc: "/images/sangha-nuns.webp",
+      imageAlt: "Buddhist nuns in maroon robes in a peaceful outdoor contemplative setting",
+      objectPosition: "center 58%",
+      featured: true,
+    },
+    {
+      id: "founder",
+      title: "The Founder",
+      description: "R.K. Padmaja Rathore and the spirit behind Tara Aranya.",
+      href: "/founder",
+      imageSrc: "/images/padmaja-portrait-royal.jpg",
+      imageAlt: "Portrait of R.K. Padmaja Rathore, Founder of Tara Aranya",
+      objectPosition: "62% 24%",
+    },
+  ] as SanctuaryCardItem[],
+};
+
 export const WELCOME_CONTENT = {
   eyebrow: "WELCOME",
   heading: "A Refuge for the Heart.",
@@ -101,59 +152,278 @@ export interface PracticeEntry {
 }
 
 export const PRACTICES_SECTION_CONTENT = {
-  eyebrow: "05 · PRACTICES AT TARA ARANYA",
-  headingLine1: "Practices for a More",
-  headingLine2: "Awakened Life.",
+  eyebrow: "THE PATH",
+  heading: "Find Stillness. Return to Yourself.",
   intro:
-    "Explore contemplative traditions, mindful movement and spiritual practices at Tara Aranya. Each practice is presented with respect for its teachers, authentic traditions and lineage, offering space for learning, reflection and a deeper connection with oneself and the natural world.",
+    "At Tara Aranya, practice is not separate from life. Through meditation, sacred recitation, movement, and quiet communion with nature, we create space to listen, learn, and grow.",
   practices: [
     {
       id: "meditation",
       title: "Meditation",
-      description: "Cultivating awareness, clarity, and stillness in daily life.",
+      description:
+        "Quiet the mind. Create space to observe, breathe, and be present.",
       href: "/practice-retreats#meditation",
-      imageSrc: "/images/practices-sanctuary.webp",
-      imageAlt: "Meditation mat and cushion on a quiet sandstone veranda in Jawai",
-      objectPosition: "center 72%",
+      imageSrc: "/images/sangha-nuns.webp",
+      imageAlt:
+        "Buddhist nuns in maroon robes meditating peacefully outdoors in soft golden sunlight",
+      objectPosition: "center 46%",
     },
     {
       id: "chanting",
       title: "Buddhist Chanting & Tara Recitation",
-      description: "Sacred chants and the contemplative practice of Arya Tara.",
+      description:
+        "Explore sacred recitation as a practice of devotion, awareness, and compassion.",
       href: "/practice-retreats#chanting",
       imageSrc: "/images/practice-chanting.webp",
-      imageAlt: "Earth-toned prayer flags fluttering against sunlit Jawai granite hills",
+      imageAlt:
+        "Earth-toned prayer flags fluttering against sunlit Jawai granite hills",
       objectPosition: "center 48%",
     },
     {
       id: "sanatana",
-      title: "Sanātana Dharma Practice",
-      description: "Timeless practices for inner balance, reverence, and harmony.",
+      title: "Sanātana Dharma",
+      description:
+        "Discover spiritual reflection and practices rooted in the living traditions of Sanātana Dharma.",
       href: "/practice-retreats#sanatana-dharma",
       imageSrc: "/images/welcome-sanctuary.webp",
-      imageAlt: "Sandstone sanctuary courtyard beneath granite hills in Jawai",
-      objectPosition: "center 55%",
+      imageAlt: "Open sandstone sanctuary courtyard beneath granite hills in Jawai",
+      objectPosition: "center 52%",
     },
     {
       id: "yoga",
       title: "Hatha Yoga",
-      description: "A traditional practice for body, breath, and a steady mind.",
+      description:
+        "Reconnect body, breath, and awareness through mindful movement.",
       href: "/practice-retreats#hatha-yoga",
       imageSrc: "/images/practice-yoga.webp",
-      imageAlt: "Handwoven yoga mat on a sunlit sandstone terrace overlooking Jawai",
-      objectPosition: "center 65%",
+      imageAlt:
+        "Handwoven yoga mat on a sunlit sandstone terrace overlooking Jawai",
+      objectPosition: "center 62%",
     },
     {
       id: "nature",
       title: "Contemplative Nature Practice",
-      description: "Walking, sitting, and learning from the living landscape of Jawai.",
+      description:
+        "Walk gently, observe deeply, and let the living landscape become part of the practice.",
       href: "/practice-retreats#nature-practice",
-      imageSrc: "/images/jawai-leopard.webp",
-      imageAlt: "Wild granite landscape and native scrub of Jawai, Rajasthan",
-      objectPosition: "center 42%",
+      imageSrc: "/images/jawai-panoramic.webp",
+      imageAlt: "Wild granite hills and native landscape of Jawai, Rajasthan",
+      objectPosition: "center center",
     },
   ] as PracticeEntry[],
-  cta: { label: "Explore Our Practices", href: "/practice-retreats" },
+  retreatPanel: {
+    heading: "Practice Beyond the Everyday",
+    description:
+      "Step away from the noise and enter a slower rhythm of reflection, learning, and connection.",
+    ctaLabel: "Explore Retreats",
+    ctaHref: "/practice-retreats",
+  },
+};
+
+export interface LivingJawaiPillar {
+  id: "wildlife" | "habitat" | "community" | "travel";
+  title: string;
+  description: string;
+  href: string;
+}
+
+export interface LivingJawaiJournalRow {
+  category: string;
+  title: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition?: string;
+}
+
+export const LIVING_JAWAI_CONTENT = {
+  eyebrow: "LIVING JAWAI",
+  heading: "Living Jawai",
+  subtitle: "Nature, Pillars & Journal",
+  description:
+    "A landscape of granite hills, wild beings and resilient communities — Jawai is not just a place, but a living teacher in balance, coexistence and care.",
+  cta: { label: "Discover Jawai", href: "/the-forest" },
+  heroImage: {
+    src: "/images/jawai-leopard.webp",
+    alt: "Wild Indian leopard resting naturally on a weathered granite boulder in Jawai, Rajasthan",
+  },
+  pillarsEyebrow: "OUR PILLARS",
+  pillars: [
+    {
+      id: "wildlife",
+      title: "Wildlife & Coexistence",
+      description: "Living in balance with Jawai's wild beings.",
+      href: "/the-forest",
+    },
+    {
+      id: "habitat",
+      title: "Habitat Care",
+      description: "Restoring and nurturing the living landscape.",
+      href: "/our-vision",
+    },
+    {
+      id: "community",
+      title: "People & Community",
+      description: "With and for the local communities.",
+      href: "/the-sangha",
+    },
+    {
+      id: "travel",
+      title: "Conscious Travel",
+      description: "Travel with respect, awareness and care.",
+      href: "/visit-jawai",
+    },
+  ] as LivingJawaiPillar[],
+  journalEyebrow: "FROM THE JOURNAL",
+  featuredArticle: {
+    category: "FIELD NOTES",
+    title: "A Morning in Jawai",
+    description: "Reflections from the hills, where silence speaks.",
+    ctaLabel: "Read Article",
+    href: "/journal",
+    imageSrc: "/images/jawai-panoramic.webp",
+    imageAlt: "Jawai granite hills and arid wilderness in warm golden morning light",
+  },
+  secondaryArticles: [
+    {
+      category: "NATURE NOTES",
+      title: "The Birds of Jawai",
+      href: "/journal",
+      imageSrc: "/images/practice-chanting.webp",
+      imageAlt: "Native acacia tree and granite hills of Jawai",
+      objectPosition: "center 40%",
+    },
+    {
+      category: "COMMUNITY",
+      title: "Life with the Landscape",
+      href: "/journal",
+      imageSrc: "/images/welcome-sanctuary.webp",
+      imageAlt: "Open sandstone courtyard and native trees in Jawai",
+      objectPosition: "center 50%",
+    },
+    {
+      category: "PRACTICE",
+      title: "Nature as a Teacher",
+      href: "/journal",
+      imageSrc: "/images/sangha-nuns.webp",
+      imageAlt: "Quiet outdoor contemplative practice in natural surroundings",
+      objectPosition: "center 52%",
+    },
+  ] as LivingJawaiJournalRow[],
+};
+
+export interface VisitOptionItem {
+  id: "camp" | "retreat" | "volunteer" | "visit";
+  title: string;
+  description: string;
+  href: string;
+}
+
+export interface ContactActionItem {
+  id: "write" | "call" | "whatsapp";
+  label: string;
+  href: string;
+}
+
+export const VISIT_CONNECT_CONTENT = {
+  eyebrow: "VISIT & CONNECT",
+  heading: "Visit & Connect",
+  subtitle: "Stay, Learn, Volunteer, or Simply Be",
+  description:
+    "Experience Tara Aranya in the heart of Jawai — through retreats, a peaceful stay at Bagheera's Camp, volunteering, or a mindful visit to the sanctuary.",
+  cta: { label: "Plan Your Visit", href: "/visit-jawai" },
+  heroImage: {
+    src: "/images/visit-camp.webp",
+    alt: "Peaceful canvas safari-style camp nestled among Jawai granite boulders and native trees at sunset",
+  },
+  options: [
+    {
+      id: "camp",
+      title: "Stay at Bagheera's Camp",
+      description: "A simple, comfortable stay close to nature.",
+      href: "/visit-jawai#camp",
+    },
+    {
+      id: "retreat",
+      title: "Join a Retreat",
+      description: "Immerse in practice, nature and a slower way of living.",
+      href: "/practice-retreats",
+    },
+    {
+      id: "volunteer",
+      title: "Volunteer",
+      description: "Contribute your time, skills and care to the sanctuary.",
+      href: "/support-offerings",
+    },
+    {
+      id: "visit",
+      title: "Visit the Sanctuary",
+      description: "Spend a day in quiet exploration and learning.",
+      href: "/visit-jawai",
+    },
+  ] as VisitOptionItem[],
+  contactPanel: {
+    heading: "Have a Question?",
+    description: "We're here to help you plan a meaningful visit or stay.",
+    actions: [
+      { id: "write", label: "Write to Us", href: "/visit-jawai#contact" },
+      { id: "call", label: "Call Us", href: "/visit-jawai#contact" },
+      { id: "whatsapp", label: "WhatsApp", href: "/visit-jawai#contact" },
+    ] as ContactActionItem[],
+  },
+};
+
+export interface FooterSocialLink {
+  platform: "instagram" | "youtube" | "facebook" | "linkedin";
+  label: string;
+  href: string;
+}
+
+export const FOOTER_CONTENT = {
+  brand: "TARA ARANYA",
+  location: "JAWAI · RAJASTHAN",
+  description:
+    "A living space for practice, nature conservation and harmonious coexistence in Jawai.",
+  columns: [
+    {
+      heading: "EXPLORE",
+      links: [
+        { label: "Our Vision", href: "/our-vision" },
+        { label: "The Sangha", href: "/the-sangha" },
+        { label: "Practice & Retreats", href: "/practice-retreats" },
+        { label: "The Forest", href: "/the-forest" },
+        { label: "Living Jawai", href: "/#living-jawai" },
+      ],
+    },
+    {
+      heading: "VISIT",
+      links: [
+        { label: "Stay at Bagheera's Camp", href: "/#visit-connect" },
+        { label: "Join a Retreat", href: "/practice-retreats" },
+        { label: "Volunteer", href: "/support-offerings" },
+        { label: "Visit the Sanctuary", href: "/visit-jawai" },
+        { label: "Plan Your Visit", href: "/visit-jawai" },
+      ],
+    },
+    {
+      heading: "RESOURCES",
+      links: [
+        { label: "Refuge & Guidelines", href: "/refuge-guidelines" },
+        { label: "Support & Offerings", href: "/support-offerings" },
+        { label: "Journal", href: "/journal" },
+        { label: "Media & Press", href: "/journal" },
+        { label: "Contact Us", href: "/#visit-connect" },
+      ],
+    },
+  ],
+  newsletter: {
+    heading: "STAY CONNECTED",
+    description:
+      "Receive updates, stories and upcoming retreats from Tara Aranya.",
+    placeholder: "Enter your email",
+  },
+  // Populate with verified Tara Aranya profile URLs when available
+  socialLinks: [] as FooterSocialLink[],
 };
 
 export const TIMELINE_MILESTONES = [
