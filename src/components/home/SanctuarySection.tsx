@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { SANCTUARY_SECTION_CONTENT, type SanctuaryCardItem } from "@/data/siteContent";
+import { useMobileAutoScroll } from "@/hooks/useMobileAutoScroll";
 import styles from "./SanctuarySection.module.css";
 
 function SanctuaryCardIcon({ kind }: { kind: SanctuaryCardItem["id"] }) {
@@ -82,6 +85,8 @@ function SanctuaryCardIcon({ kind }: { kind: SanctuaryCardItem["id"] }) {
 }
 
 export function SanctuarySection() {
+  const cardsRowRef = useMobileAutoScroll<HTMLDivElement>(768, 3800);
+
   return (
     <section
       id="sanctuary"
@@ -128,7 +133,7 @@ export function SanctuarySection() {
               <SanctuaryCardIcon kind="vision" />
             </div>
 
-            <div className={styles.cardsRow}>
+            <div ref={cardsRowRef} className={styles.cardsRow}>
               {SANCTUARY_SECTION_CONTENT.cards.map((card) => (
                 <Link
                   key={card.id}

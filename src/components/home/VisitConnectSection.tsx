@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -5,6 +7,7 @@ import {
   type VisitOptionItem,
   type ContactActionItem,
 } from "@/data/siteContent";
+import { useMobileAutoScroll } from "@/hooks/useMobileAutoScroll";
 import styles from "./VisitConnectSection.module.css";
 
 function VisitOptionIcon({ kind }: { kind: VisitOptionItem["id"] }) {
@@ -103,6 +106,8 @@ function LotusOutlineIcon() {
 }
 
 export function VisitConnectSection() {
+  const optionsRef = useMobileAutoScroll<HTMLDivElement>(640, 3800);
+
   return (
     <section
       id="visit-connect"
@@ -152,7 +157,7 @@ export function VisitConnectSection() {
         </div>
 
         {/* Four Visit Option Liquid Glass Panels */}
-        <div className={styles.optionsGrid}>
+        <div ref={optionsRef} className={styles.optionsGrid}>
           {VISIT_CONNECT_CONTENT.options.map((item) => (
             <Link key={item.id} href={item.href} className={styles.optionCard}>
               <span className={styles.optionIcon}>

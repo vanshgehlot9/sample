@@ -1,9 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
   LIVING_JAWAI_CONTENT,
   type LivingJawaiPillar,
 } from "@/data/siteContent";
+import { useMobileAutoScroll } from "@/hooks/useMobileAutoScroll";
 import styles from "./LivingJawaiSection.module.css";
 
 function PillarIcon({ kind }: { kind: LivingJawaiPillar["id"] }) {
@@ -79,6 +82,8 @@ function PillarIcon({ kind }: { kind: LivingJawaiPillar["id"] }) {
 }
 
 export function LivingJawaiSection() {
+  const pillarsRef = useMobileAutoScroll<HTMLDivElement>(640, 3600);
+
   return (
     <section
       id="living-jawai"
@@ -134,7 +139,7 @@ export function LivingJawaiSection() {
             <span className={styles.eyebrowRule} aria-hidden="true" />
           </div>
 
-          <div className={styles.pillarsGrid}>
+          <div ref={pillarsRef} className={styles.pillarsGrid}>
             {LIVING_JAWAI_CONTENT.pillars.map((pillar) => (
               <Link key={pillar.id} href={pillar.href} className={styles.pillarCard}>
                 <span className={styles.pillarIcon}>

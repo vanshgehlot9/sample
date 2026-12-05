@@ -157,15 +157,28 @@
   object-position: center 48%;
 }
 
-/* Four Visit Option Liquid Glass Panels */
+/* Four Visit Option Liquid Glass Panels (Mobile: horizontal auto-scroll) */
 .optionsGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 6px 20px 14px;
+}
+
+.optionsGrid::-webkit-scrollbar {
+  display: none;
 }
 
 .optionCard {
   position: relative;
+  flex: 0 0 78%;
+  max-width: 290px;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -382,7 +395,17 @@
 /* Tablet */
 @media (min-width: 640px) {
   .optionsGrid {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .optionCard {
+    flex: none;
+    max-width: none;
   }
 
   .contactActions {
