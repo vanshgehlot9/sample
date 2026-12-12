@@ -16,11 +16,114 @@ export const SITE_NAV: NavLinkItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "TARA ARANYA · Jawai, Rajasthan",
-  heading: "A Refuge for the Heart.",
+  eyebrow: "TARA ARANYA · JAWAI, RAJASTHAN",
+  heading: "A Refuge for the Heart",
   supportingText:
     "A sacred space inspired by Arya Tara, where Buddhist practice, compassion, wilderness and the living community come together.",
   primaryCta: { label: "Enter the Sanctuary", href: "/our-vision" },
+};
+
+export interface ExperienceCardItem {
+  id: "stay" | "meditation" | "yoga";
+  title: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition?: string;
+}
+
+export const EXPERIENCE_SECTION_CONTENT = {
+  eyebrow: "THE EXPERIENCE",
+  heading: "A Deeper Time in Jawai",
+  description:
+    "Stay close to nature, settle into daily practice, and experience a simpler, more mindful way of living at Tara Aranya.",
+  cta: { label: "Explore Experience", href: "/practice-retreats" },
+  cards: [
+    {
+      id: "stay",
+      title: "Stay at the Sanctuary",
+      href: "/visit-jawai",
+      imageSrc: "/images/visit-camp.webp",
+      imageAlt:
+        "Peaceful canvas sanctuary camp nestled among Jawai granite boulders and native trees at sunset",
+      objectPosition: "62% 48%",
+    },
+    {
+      id: "meditation",
+      title: "Mantra, Chanting & Meditation",
+      href: "/practice-retreats#meditation",
+      imageSrc: "/images/practices-sanctuary.webp",
+      imageAlt:
+        "Quiet sandstone meditation veranda with woven mat and cushion overlooking Jawai granite hills",
+      objectPosition: "center 64%",
+    },
+    {
+      id: "yoga",
+      title: "Yoga & Mindful Movement",
+      href: "/practice-retreats#hatha-yoga",
+      imageSrc: "/images/practice-yoga.webp",
+      imageAlt:
+        "Handwoven yoga mat on a sunlit sandstone terrace overlooking Jawai hills and native trees",
+      objectPosition: "center 62%",
+    },
+  ] as ExperienceCardItem[],
+};
+
+export interface PlanVisitLinkItem {
+  id: "retreat" | "support" | "location" | "contact" | "guidelines";
+  title: string;
+  description: string;
+  href: string;
+}
+
+export const PLAN_VISIT_CONTENT = {
+  eyebrow: "PLAN YOUR VISIT",
+  headingLine1: "Be a Part of",
+  headingLine2: "Tara Aranya",
+  description:
+    "Join a retreat, support our work, find us in Jawai, or get the information you need for a meaningful visit.",
+  cta: { label: "Explore All Ways to Connect", href: "/visit-jawai" },
+  archImage: {
+    src: "/images/jawai-panoramic.webp",
+    alt: "Granite hills and native trees of Jawai, Rajasthan in warm sunlight",
+  },
+  links: [
+    {
+      id: "retreat",
+      title: "Join a Retreat",
+      description:
+        "Step into a period of practice, reflection and community in Jawai.",
+      href: "/practice-retreats",
+    },
+    {
+      id: "support",
+      title: "Support Us",
+      description:
+        "Help nurture Tara Aranya and its work for people, practice and the land.",
+      href: "/support-offerings",
+    },
+    {
+      id: "location",
+      title: "Location",
+      description:
+        "Set in the wilderness of Jawai, Rajasthan, surrounded by granite hills.",
+      href: "/visit-jawai",
+    },
+    {
+      id: "contact",
+      title: "Contact",
+      description:
+        "Have a question or wish to connect? We'd love to hear from you.",
+      href: "/visit-jawai#contact",
+    },
+    {
+      id: "guidelines",
+      title: "Visitor Guidelines",
+      description:
+        "A few simple guidelines to help keep Tara Aranya a peaceful and respectful space for all.",
+      href: "/refuge-guidelines",
+    },
+  ] as PlanVisitLinkItem[],
 };
 
 export interface SanctuaryCardItem {

@@ -35,7 +35,7 @@ export function useMobileAutoScroll<T extends HTMLElement>(
       const firstChild = el.firstElementChild as HTMLElement | null;
       if (!firstChild) return;
 
-      const step = firstChild.offsetWidth + 12;
+      const step = firstChild.offsetWidth + 16;
       const maxScroll = el.scrollWidth - el.clientWidth;
       if (maxScroll <= 4) return;
 

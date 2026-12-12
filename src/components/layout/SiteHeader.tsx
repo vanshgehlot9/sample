@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE_NAV } from "@/data/siteContent";
@@ -33,8 +34,18 @@ export function SiteHeader() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/" className={styles.brandLockup}>
-            <span className={styles.brandName}>TARA ARANYA</span>
-            <span className={styles.brandSub}>Jawai · Rajasthan</span>
+            <Image
+              src="/logo-transparent.png"
+              alt=""
+              width={80}
+              height={90}
+              priority
+              className={styles.brandEmblem}
+            />
+            <span className={styles.brandText}>
+              <span className={styles.brandName}>TARA ARANYA</span>
+              <span className={styles.brandSub}>Jawai · Rajasthan</span>
+            </span>
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Primary navigation">
@@ -57,6 +68,10 @@ export function SiteHeader() {
               })}
             </ul>
           </nav>
+
+          <Link href="/#plan-visit" className={styles.joinBtn}>
+            Join Us
+          </Link>
 
           <button
             type="button"
@@ -119,7 +134,17 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className={styles.drawerFoot}>Jawai · Rajasthan · A Sanctuary of Silence</div>
+        <div className={styles.drawerFoot}>
+          <Link
+            href="/#plan-visit"
+            tabIndex={menuOpen ? 0 : -1}
+            className={styles.drawerJoinBtn}
+            onClick={() => setMenuOpen(false)}
+          >
+            Join Us
+          </Link>
+          <span>Jawai · Rajasthan · A Sanctuary of Silence</span>
+        </div>
       </div>
     </>
   );
