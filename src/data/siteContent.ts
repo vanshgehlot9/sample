@@ -16,7 +16,7 @@ export const SITE_NAV: NavLinkItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "TARA ARANYA · JAWAI, RAJASTHAN",
+  eyebrow: "TARAARANYA · JAWAI",
   heading: "A Refuge for the Heart",
   supportingText:
     "A sacred space inspired by Arya Tara, where Buddhist practice, compassion, wilderness and the living community come together.",

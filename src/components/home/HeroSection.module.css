@@ -49,7 +49,7 @@
 
 /* Centered Editorial Content */
 .content {
-  max-width: 680px;
+  max-width: 780px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -57,22 +57,22 @@
 }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 1.9rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #3a4236;
+  color: #263d32;
 }
 
 .heading {
   margin: 0 0 10px;
   font-family: var(--font-editorial-serif);
-  font-size: clamp(1.9rem, 3.4vw, 3.05rem);
+  font-size: 1.6rem;
   font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--ink-forest);
   text-shadow: 0 1px 18px rgba(253, 251, 247, 0.65);
 }
