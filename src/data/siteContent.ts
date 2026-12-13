@@ -16,10 +16,9 @@ export const SITE_NAV: NavLinkItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "TARA ARANYA  JAWAI",
-  heading: "A Refuge for the Heart",
+  heading: "A Sanctuary for Conscious Living & Rewilding",
   supportingText:
-    "A sacred space inspired by Arya Tara, where Buddhist practice, compassion, wilderness and the living community come together.",
+    "A refuge for seekers and practitioners, where inner practice, nature and compassion come together.",
   primaryCta: { label: "Enter the Sanctuary", href: "/our-vision" },
 };
 

@@ -21,7 +21,7 @@
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   background: transparent;
   pointer-events: auto;
   flex-shrink: 0;
@@ -29,7 +29,7 @@
 }
 
 .brandEmblem {
-  width: clamp(46px, 4vw, 60px);
+  width: clamp(60px, 4.8vw, 72px);
   height: auto;
   display: block;
   flex-shrink: 0;
@@ -38,7 +38,7 @@
 .brandText {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .brandLockup:focus-visible {
@@ -49,7 +49,7 @@
 
 .brandName {
   font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 1.4vw, 1.35rem);
+  font-size: clamp(1.24rem, 1.65vw, 1.56rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   line-height: 1.1;
@@ -58,7 +58,7 @@
 
 .brandSub {
   font-family: var(--font-sans);
-  font-size: 0.625rem;
+  font-size: clamp(0.68rem, 0.72vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;

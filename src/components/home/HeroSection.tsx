@@ -72,8 +72,6 @@ export function HeroSection() {
       <div className={styles.heroInner}>
         {/* Editorial Text Column */}
         <div className={styles.content}>
-          <p className={styles.eyebrow}>{HERO_CONTENT.eyebrow}</p>
-
           <h1 className={styles.heading}>{HERO_CONTENT.heading}</h1>
 
           <div className={styles.ornamentRow} aria-hidden="true">

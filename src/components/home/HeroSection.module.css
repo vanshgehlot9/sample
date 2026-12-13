@@ -2,9 +2,9 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 620px;
+  min-height: clamp(610px, 78svh, 730px);
   margin-top: -104px;
-  padding: 118px 0 330px;
+  padding: 114px 0 clamp(235px, 31svh, 300px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -16,12 +16,25 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 86%,
+    transparent 100%
+  );
 }
 
 .mobileBackdropImage {
   object-fit: cover;
-  object-position: center 72%;
+  object-position: center top;
 }
 
 .mobileSkyScrim {
@@ -29,9 +42,9 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(253, 251, 247, 0.72) 0%,
-    rgba(253, 251, 247, 0.42) 34%,
-    transparent 58%
+    rgba(253, 251, 247, 0.48) 0%,
+    rgba(253, 251, 247, 0.22) 28%,
+    transparent 52%
   );
 }
 
@@ -56,41 +69,51 @@
   align-items: center;
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 5vw, 1.65rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-forest);
+.ornamentRow {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: var(--gold-antique);
 }
 
-.ornamentRow {
-  display: none;
+.ornamentLine {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background-color: rgba(110, 83, 32, 0.45);
+}
+
+.ornamentLotus {
+  width: 28px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .heading {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-family: var(--font-editorial-serif);
-  font-size: clamp(1.15rem, 4.2vw, 1.4rem);
+  font-style: italic;
+  font-size: clamp(1.7rem, 6.6vw, 2.2rem);
   font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
   color: var(--ink-forest);
-  text-shadow: 0 1px 16px rgba(253, 251, 247, 0.75);
+  text-shadow: 0 1px 16px rgba(253, 251, 247, 0.65);
 }
 
 .description {
-  margin: 0 0 22px;
-  max-width: 440px;
+  margin: 0 0 24px;
+  max-width: 340px;
   font-family: var(--font-editorial-serif);
-  font-style: italic;
-  font-size: 0.96rem;
+  font-style: normal;
+  font-size: 0.98rem;
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.54;
   color: var(--charcoal-warm);
-  text-shadow: 0 1px 14px rgba(253, 251, 247, 0.8);
+  text-shadow: 0 1px 14px rgba(253, 251, 247, 0.72);
 }
 
 .actions {
@@ -183,21 +206,15 @@
     align-items: flex-start;
   }
 
-  .eyebrow {
-    margin: 0 0 12px;
-    font-size: clamp(1.25rem, 2.25vw, 2.2rem);
-    letter-spacing: 0.16em;
-    color: var(--ink-forest);
-    text-align: left;
-  }
-
   .heading {
-    margin-bottom: 16px;
-    font-size: clamp(1.28rem, 1.72vw, 1.62rem);
+    margin-bottom: 18px;
+    font-size: clamp(1.95rem, 3vw, 2.85rem);
+    line-height: 1.12;
     text-shadow: none;
   }
 
   .ornamentRow {
+    order: 0;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -270,16 +287,12 @@
     user-select: none;
     mix-blend-mode: multiply;
     opacity: 0.24;
-    -webkit-mask-image: radial-gradient(
-      ellipse 85% 75% at 55% 60%,
-      black 20%,
-      transparent 78%
-    );
-    mask-image: radial-gradient(
-      ellipse 85% 75% at 55% 60%,
-      black 20%,
-      transparent 78%
-    );
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 55% 60%,
+        black 20%,
+        transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 75% at 55% 60%,
+        black 20%,
+        transparent 78%);
     z-index: 0;
   }
 
@@ -317,11 +330,9 @@
   .frameTint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(13, 15, 14, 0.16) 0%,
-      transparent 45%
-    );
+    background: linear-gradient(to top,
+        rgba(13, 15, 14, 0.16) 0%,
+        transparent 45%);
     pointer-events: none;
   }
 
@@ -353,11 +364,9 @@
   .portraitScrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(13, 15, 14, 0.18) 0%,
-      transparent 35%
-    );
+    background: linear-gradient(to top,
+        rgba(13, 15, 14, 0.18) 0%,
+        transparent 35%);
     pointer-events: none;
   }
 
