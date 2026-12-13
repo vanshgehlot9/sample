@@ -1,9 +1,10 @@
+/* ─── Mobile-First Native Portrait Hero (< 768px) ───────────────────── */
 .hero {
   position: relative;
   width: 100%;
-  min-height: 580px;
+  min-height: 620px;
   margin-top: -104px;
-  padding: 118px 0 230px;
+  padding: 118px 0 330px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -11,27 +12,26 @@
   background: transparent;
 }
 
-/* Panoramic Jawai Landscape Backdrop */
-.backdropWrap {
+.mobileBackdropWrap {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
 }
 
-.backdropImage {
+.mobileBackdropImage {
   object-fit: cover;
-  object-position: 18% bottom;
+  object-position: center 72%;
 }
 
-.mobileScrim {
+.mobileSkyScrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(253, 251, 247, 0.64) 0%,
-    rgba(253, 251, 247, 0.54) 42%,
-    transparent 68%
+    rgba(253, 251, 247, 0.72) 0%,
+    rgba(253, 251, 247, 0.42) 34%,
+    transparent 58%
   );
 }
 
@@ -47,9 +47,9 @@
   align-items: center;
 }
 
-/* Centered Editorial Content */
 .content {
-  max-width: 780px;
+  width: 100%;
+  max-width: 520px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -57,36 +57,40 @@
 }
 
 .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--font-sans);
-  font-size: 1.9rem;
+  font-size: clamp(1.35rem, 5vw, 1.65rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #263d32;
+  color: var(--ink-forest);
+}
+
+.ornamentRow {
+  display: none;
 }
 
 .heading {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--font-editorial-serif);
-  font-size: 1.6rem;
+  font-size: clamp(1.15rem, 4.2vw, 1.4rem);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: -0.01em;
   color: var(--ink-forest);
-  text-shadow: 0 1px 18px rgba(253, 251, 247, 0.65);
+  text-shadow: 0 1px 16px rgba(253, 251, 247, 0.75);
 }
 
 .description {
-  margin: 0 0 18px;
-  max-width: 500px;
+  margin: 0 0 22px;
+  max-width: 440px;
   font-family: var(--font-editorial-serif);
   font-style: italic;
-  font-size: clamp(0.92rem, 1.15vw, 1.06rem);
+  font-size: 0.96rem;
   font-weight: 400;
-  line-height: 1.52;
-  color: #2f3b32;
-  text-shadow: 0 1px 14px rgba(253, 251, 247, 0.75);
+  line-height: 1.56;
+  color: var(--charcoal-warm);
+  text-shadow: 0 1px 14px rgba(253, 251, 247, 0.8);
 }
 
 .actions {
@@ -99,33 +103,35 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 12px 28px;
+  padding: 13px 30px;
   border-radius: 9999px;
-  background: rgba(250, 244, 228, 0.82);
+  background: rgba(250, 244, 228, 0.88);
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
-    0 10px 28px rgba(169, 138, 76, 0.16),
-    0 4px 14px rgba(38, 61, 50, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 10px 28px rgba(110, 83, 32, 0.16),
+    0 4px 14px rgba(13, 15, 14, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
   color: var(--ink-forest);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.03em;
   transition:
     background-color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial),
     box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
 .cta:hover {
-  background: rgba(252, 248, 236, 0.96);
+  background: rgba(253, 250, 242, 0.98);
   border-color: rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
   box-shadow:
-    0 12px 32px rgba(169, 138, 76, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    0 14px 34px rgba(110, 83, 32, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .cta:focus-visible {
@@ -144,34 +150,294 @@
   transform: translateX(4px);
 }
 
-/* Tablet */
+.desktopMediaCol {
+  display: none;
+}
+
+/* ─── Tablet & Desktop: Editorial Layered Sanctuary Composition ─────── */
 @media (min-width: 768px) {
   .hero {
-    min-height: 460px;
+    min-height: clamp(560px, 74vh, 660px);
+    margin-top: 0;
+    padding: clamp(20px, 3.2vw, 40px) 0 clamp(48px, 5.5vw, 76px);
     justify-content: center;
-    margin-top: -112px;
-    padding: 118px 0 48px;
   }
 
-  .mobileScrim {
+  .mobileBackdropWrap {
     display: none;
   }
 
-  .backdropImage {
-    object-position: 18% bottom;
+  .heroInner {
+    max-width: 1480px;
+    padding: 0 clamp(16px, 2.5vw, 32px);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(28px, 3.6vw, 56px);
+  }
+
+  .content {
+    flex: 0 0 42%;
+    max-width: 540px;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: clamp(1.25rem, 2.25vw, 2.2rem);
+    letter-spacing: 0.16em;
+    color: var(--ink-forest);
+    text-align: left;
+  }
+
+  .heading {
+    margin-bottom: 16px;
+    font-size: clamp(1.28rem, 1.72vw, 1.62rem);
+    text-shadow: none;
+  }
+
+  .ornamentRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--gold-antique);
+  }
+
+  .ornamentLine {
+    display: block;
+    width: 32px;
+    height: 1px;
+    background-color: rgba(110, 83, 32, 0.45);
+  }
+
+  .ornamentLotus {
+    width: 24px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .description {
+    margin-bottom: 30px;
+    max-width: 455px;
+    font-size: clamp(1.02rem, 1.22vw, 1.16rem);
+    line-height: 1.7;
+    color: var(--charcoal-warm);
+    text-shadow: none;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  /* Right Stage: Layered Landscape Panorama + Authentic Portrait Arch */
+  .desktopMediaCol {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .galleryStage {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 650 / 515;
+  }
+
+  .haloRing {
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    border: 1px solid rgba(110, 83, 32, 0.22);
+    box-shadow:
+      0 0 0 14px rgba(253, 251, 247, 0.16),
+      0 0 0 15px rgba(110, 83, 32, 0.1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sketchHorizon {
+    position: absolute;
+    bottom: -24px;
+    right: -28px;
+    width: 88%;
+    pointer-events: none;
+    user-select: none;
+    mix-blend-mode: multiply;
+    opacity: 0.24;
+    -webkit-mask-image: radial-gradient(
+      ellipse 85% 75% at 55% 60%,
+      black 20%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      ellipse 85% 75% at 55% 60%,
+      black 20%,
+      transparent 78%
+    );
+    z-index: 0;
+  }
+
+  .sketchImage {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .panoramaFrame {
+    position: absolute;
+    top: 2%;
+    right: 0;
+    width: 76%;
+    height: 67%;
+    border-radius: 26px 175px 26px 26px;
+    overflow: hidden;
+    border: 4px solid rgba(253, 251, 247, 0.94);
+    box-shadow:
+      0 0 0 1px rgba(110, 83, 32, 0.24),
+      0 20px 50px rgba(13, 15, 14, 0.11);
+    z-index: 1;
+  }
+
+  .panoramaImage {
+    object-fit: cover;
+    object-position: center 45%;
+    transition: transform 900ms var(--ease-editorial);
+  }
+
+  .galleryStage:hover .panoramaImage {
+    transform: scale(1.02);
+  }
+
+  .frameTint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(13, 15, 14, 0.16) 0%,
+      transparent 45%
+    );
+    pointer-events: none;
+  }
+
+  .portraitFrame {
+    position: absolute;
+    bottom: 2%;
+    left: 2%;
+    width: 52%;
+    height: 85%;
+    border-radius: 220px 220px 22px 22px;
+    overflow: hidden;
+    border: 5px solid rgba(253, 251, 247, 0.96);
+    box-shadow:
+      0 0 0 1px rgba(110, 83, 32, 0.28),
+      0 26px 60px rgba(13, 15, 14, 0.17);
+    z-index: 2;
+  }
+
+  .portraitImage {
+    object-fit: cover;
+    object-position: center 66%;
+    transition: transform 900ms var(--ease-editorial);
+  }
+
+  .galleryStage:hover .portraitImage {
+    transform: scale(1.025);
+  }
+
+  .portraitScrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(13, 15, 14, 0.18) 0%,
+      transparent 35%
+    );
+    pointer-events: none;
+  }
+
+  /* Liquid Glass Sanctuary Badge anchoring the composition */
+  .glassCaption {
+    position: absolute;
+    bottom: 24px;
+    right: 12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 18px 11px 15px;
+    border-radius: 9999px;
+    background: rgba(253, 251, 247, 0.82);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow:
+      0 14px 36px rgba(13, 15, 14, 0.12),
+      0 4px 14px rgba(110, 83, 32, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  .captionIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-antique);
+    flex-shrink: 0;
+  }
+
+  .captionLotus {
+    width: 24px;
+    height: 15px;
+  }
+
+  .captionDivider {
+    width: 1px;
+    height: 24px;
+    background-color: rgba(110, 83, 32, 0.28);
+    flex-shrink: 0;
+  }
+
+  .captionTextGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-align: left;
+  }
+
+  .captionTitle {
+    margin: 0;
+    font-family: var(--font-editorial-serif);
+    font-style: italic;
+    font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-forest);
+    white-space: nowrap;
+  }
+
+  .captionSub {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-antique);
+    white-space: nowrap;
   }
 }
 
-/* Desktop 1600 x 500 banner proportions */
 @media (min-width: 1024px) {
-  .hero {
-    height: 500px;
-    min-height: unset;
-    margin-top: -116px;
-    padding: 116px 0 40px;
+  .content {
+    flex: 0 0 42%;
   }
 
-  .backdropImage {
-    object-position: center bottom;
+  .galleryStage {
+    max-width: 700px;
   }
 }

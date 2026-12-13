@@ -132,7 +132,7 @@
 }
 
 .metaDot {
-  opacity: 0.65;
+  opacity: 0.85;
 }
 
 .cardTitle {
@@ -146,7 +146,7 @@
 }
 
 .cardLink:hover .cardTitle {
-  color: #3d4a34;
+  color: var(--charcoal-muted);
 }
 
 .readMore {

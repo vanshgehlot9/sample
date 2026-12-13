@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Lora } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Lora, Noto_Serif_Devanagari } from "next/font/google";
 import { PastelWatercolorCanvas } from "@/components/background/PastelWatercolorCanvas";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -28,6 +28,13 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const devanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "TARA ARANYA — Jawai, Rajasthan | A Sanctuary of Silence",
   description:
@@ -40,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${lora.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${lora.variable} ${dmSans.variable} ${devanagari.variable}`}>
       <body>
         <PastelWatercolorCanvas />
         <div style={{ position: "relative", zIndex: 1 }}>

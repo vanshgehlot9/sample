@@ -33,11 +33,75 @@ export interface ExperienceCardItem {
 }
 
 export const EXPERIENCE_SECTION_CONTENT = {
-  eyebrow: "THE EXPERIENCE",
-  heading: "A Deeper Time in Jawai",
-  description:
-    "Stay close to nature, settle into daily practice, and experience a simpler, more mindful way of living at Tara Aranya.",
-  cta: { label: "Explore Experience", href: "/practice-retreats" },
+  verse: {
+    line1: "न हि वेरेन वेरानि, सम्मन्तीध कुदाचनं।",
+    line2: "अवेरेन च सम्मन्ति, एस धम्मो सनन्तनो॥",
+    buttonLabel: "Explore the Meaning of the Verse",
+    hindiMeaning:
+      "इस संसार में वैर (शत्रुता) से वैर कभी शांत नहीं होता; अवैर (प्रेम, मैत्री और करुणा) से ही वैर शांत होता है — यही सनातन धर्म (शाश्वत सत्य) है।",
+    centralTeaching:
+      "This timeless Dhammapada teaching reminds us that hatred and conflict cannot be healed by anger or retaliation. Lasting peace arises only when enmity is met with active compassion, patience, and loving-kindness.",
+    phoneticGuide: [
+      {
+        term: "Na hi:",
+        guide: "न हि (na hi) — 'न' और 'हि' को छोटा (ह्रस्व) बोलें।",
+      },
+      {
+        term: "verena:",
+        guide:
+          "वेरेन (vay-ray-na) — 'वे' और 'रे' पर हल्का ज़ोर, अंत में पूरा 'न' बोलें (संस्कृत के 'वेरेण' की तरह ण नहीं, पाली में 'न' होता है)।",
+      },
+      {
+        term: "verāni:",
+        guide: "वेरानि (vay-raa-ni) — 'रा' को लंबा खींचें और 'नि' को छोटा रखें।",
+      },
+      {
+        term: "sammantīdha:",
+        guide:
+          "सम्मन्तीध (sam-man-tee-dha) — 'म्म' और 'न्त' दोनों संयुक्ताक्षर हैं, 'ती' को लंबा बोलें।",
+      },
+      {
+        term: "kudācanaṃ:",
+        guide:
+          "कुदाचनं (ku-daa-cha-nam) — 'च' को हिंदी के 'च' (chair) जैसा बोलें, अंत में 'अं' की ध्वनि ('कुदाचनम' जैसा)।",
+      },
+      {
+        term: "averena ca:",
+        guide: "अवेरेन च (a-vay-ray-na cha) — 'च' को छोटा बोलें।",
+      },
+      {
+        term: "sammanti:",
+        guide: "सम्मन्ति (sam-man-ti) — यहां 'ति' छोटा (ह्रस्व) है।",
+      },
+      {
+        term: "esa:",
+        guide: "एस (ay-sa) — 'ए' लंबा है, 'स' सामान्य।",
+      },
+      {
+        term: "dhammo:",
+        guide: "धम्मो (dham-mo) — 'म्म' पर ज़ोर दें और 'मो' को पूरा बोलें।",
+      },
+      {
+        term: "sanantano:",
+        guide:
+          "सनन्तनो (sa-nan-ta-no) — 'नन्त' को स्पष्ट बोलें और अंत में 'नो' को लंबा रखें।",
+      },
+    ],
+    paliTips: [
+      {
+        title: "'c' का उच्चारण:",
+        text: "पाली भाषा में 'c' का उच्चारण हमेशा हिंदी के 'च' (जैसे चरखा) जैसा होता है, 'क' या 'स' नहीं।",
+      },
+      {
+        title: "आकारांत (ā / ī):",
+        text: "जहाँ ऊपर रेखा है (जैसे verāni, sammantīdha, kudācanaṃ), उन स्वरों को दोगुना लंबा (दीर्घ) बोलें।",
+      },
+      {
+        title: "'ṃ' (अनुस्वार):",
+        text: "kudācanaṃ के अंत में बिंदु का उच्चारण हल्के 'म' या नासिक्य ध्वनि ('कुदाचनं') जैसा होता है।",
+      },
+    ],
+  },
   cards: [
     {
       id: "stay",

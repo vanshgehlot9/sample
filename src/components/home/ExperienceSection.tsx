@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -80,41 +81,90 @@ function ExperienceIcon({ kind }: { kind: ExperienceCardItem["id"] }) {
   }
 }
 
+function DharmaDivider() {
+  return (
+    <div className={styles.verseDivider} aria-hidden="true">
+      <span className={styles.dividerRule} />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={styles.dharmaWheelSvg}
+      >
+        <circle cx="12" cy="12" r="7.5" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="12" cy="12" r="2.1" stroke="currentColor" strokeWidth="1.05" />
+        <path
+          d="M12 2.5V9.9M12 14.1V21.5M2.5 12H9.9M14.1 12H21.5"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M5.3 5.3L10.5 10.5M13.5 13.5L18.7 18.7M18.7 5.3L13.5 10.5M10.5 13.5L5.3 18.7"
+          stroke="currentColor"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className={styles.dividerRule} />
+    </div>
+  );
+}
+
 export function ExperienceSection() {
   const cardsRef = useMobileAutoScroll<HTMLDivElement>(640, 3600);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [modalOpen]);
+
+  const { verse } = EXPERIENCE_SECTION_CONTENT;
 
   return (
     <section
       id="the-experience"
       className={styles.section}
-      aria-labelledby="experience-heading"
+      aria-label="Sacred Pali Verse & Experience"
     >
       <div className={styles.inner}>
-        {/* Centered Introduction */}
-        <header className={styles.header}>
-          <div className={styles.eyebrowRow}>
-            <span className={styles.eyebrowRule} aria-hidden="true" />
-            <p className={styles.eyebrow}>{EXPERIENCE_SECTION_CONTENT.eyebrow}</p>
-            <span className={styles.eyebrowRule} aria-hidden="true" />
+        {/* Centered Editorial Devanagari Shlok Block */}
+        <div className={styles.verseContainer}>
+          <div className={styles.verseSurface}>
+            <DharmaDivider />
+
+            <blockquote className={styles.shlokQuote} lang="sa">
+              <span>{verse.line1}</span>
+              <br />
+              <span>{verse.line2}</span>
+            </blockquote>
+
+            <DharmaDivider />
+
+            <div className={styles.actions}>
+              <button
+                type="button"
+                onClick={() => setModalOpen(true)}
+                className={styles.cta}
+              >
+                <span>{verse.buttonLabel}</span>
+                <span className={styles.ctaArrow} aria-hidden="true">
+                  →
+                </span>
+              </button>
+            </div>
           </div>
-
-          <h2 id="experience-heading" className={styles.heading}>
-            {EXPERIENCE_SECTION_CONTENT.heading}
-          </h2>
-
-          <p className={styles.description}>
-            {EXPERIENCE_SECTION_CONTENT.description}
-          </p>
-
-          <div className={styles.actions}>
-            <Link href={EXPERIENCE_SECTION_CONTENT.cta.href} className={styles.cta}>
-              <span>{EXPERIENCE_SECTION_CONTENT.cta.label}</span>
-              <span className={styles.ctaArrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-        </header>
+        </div>
 
         {/* Three Organic Arch Photographic Cards */}
         <div ref={cardsRef} className={styles.cardsGrid}>
@@ -152,6 +202,87 @@ export function ExperienceSection() {
           ))}
         </div>
       </div>
+
+      {/* Verse Meaning & Pronunciation Modal */}
+      {modalOpen && (
+        <div
+          className={styles.modalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="verse-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalOpen(false);
+          }}
+        >
+          <div className={styles.modalPanel}>
+            <div className={styles.modalHeader}>
+              <h2 id="verse-modal-title" className={styles.modalTitle} lang="hi">
+                देवनागरी में (In Devanagari)
+              </h2>
+              <button
+                type="button"
+                className={styles.modalClose}
+                aria-label="Close verse explanation"
+                onClick={() => setModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.modalBody}>
+              {/* Devanagari Verse */}
+              <div className={styles.modalVerseBox} lang="sa">
+                <p className={styles.modalVerseText}>
+                  {verse.line1}
+                  <br />
+                  {verse.line2}
+                </p>
+              </div>
+
+              {/* Simple Hindi Meaning & Central Teaching */}
+              <div className={styles.modalSection}>
+                <h3 className={styles.modalSectionHeading} lang="hi">
+                  सरल अर्थ एवं केंद्रीय शिक्षा (Meaning &amp; Central Teaching)
+                </h3>
+                <p className={styles.modalHindiMeaning} lang="hi">
+                  {verse.hindiMeaning}
+                </p>
+                <p className={styles.modalTeaching}>{verse.centralTeaching}</p>
+              </div>
+
+              {/* Easy Phonetic Guide */}
+              <div className={styles.modalSection}>
+                <h3 className={styles.modalSectionHeading} lang="hi">
+                  सरल उच्चारण (Easy Phonetic Guide)
+                </h3>
+                <ul className={styles.phoneticList} lang="hi">
+                  {verse.phoneticGuide.map((item) => (
+                    <li key={item.term} className={styles.phoneticItem}>
+                      <strong className={styles.phoneticTerm}>{item.term}</strong>{" "}
+                      <span>{item.guide}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Key Tips for Pali Pronunciation */}
+              <div className={styles.modalSection}>
+                <h3 className={styles.modalSectionHeading} lang="hi">
+                  मुख्य ध्यान देने योग्य बातें (Key Tips for Pali Pronunciation)
+                </h3>
+                <ol className={styles.tipsList} lang="hi">
+                  {verse.paliTips.map((tip) => (
+                    <li key={tip.title} className={styles.tipItem}>
+                      <strong className={styles.tipTitle}>{tip.title}</strong>{" "}
+                      <span>{tip.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
